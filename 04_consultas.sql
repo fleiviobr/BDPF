@@ -55,7 +55,7 @@ ORDER BY c.nome, p.nome;
 -- Recursos: INNER JOIN com 4 tabelas.
 SELECT v.id_venda, v.data_hora, c.nome AS categoria, p.nome AS produto,
        iv.quantidade, p.unidade_medida, iv.preco_unitario,
-       iv.quantidade * iv.preco_unitario AS subtotal
+       ROUND(iv.quantidade * iv.preco_unitario, 2) AS subtotal
 FROM venda v
 INNER JOIN item_venda iv ON iv.id_venda   = v.id_venda
 INNER JOIN produto p     ON p.id_produto  = iv.id_produto
@@ -75,7 +75,7 @@ ORDER BY p.nome;
 -- Recursos: COUNT, SUM, GROUP BY.
 SELECT v.forma_pagamento,
        COUNT(DISTINCT v.id_venda)                AS qtd_vendas,
-       SUM(iv.quantidade * iv.preco_unitario)    AS faturamento
+       ROUND(SUM(iv.quantidade * iv.preco_unitario), 2) AS faturamento
 FROM venda v
 INNER JOIN item_venda iv ON iv.id_venda = v.id_venda
 GROUP BY v.forma_pagamento
@@ -86,7 +86,7 @@ ORDER BY faturamento DESC;
 SELECT p.nome, p.unidade_medida,
        COUNT(*)                                AS vezes_vendido,
        SUM(iv.quantidade)                      AS qtd_total,
-       SUM(iv.quantidade * iv.preco_unitario)  AS faturamento,
+       ROUND(SUM(iv.quantidade * iv.preco_unitario), 2) AS faturamento,
        MIN(iv.preco_unitario)                  AS menor_preco,
        MAX(iv.preco_unitario)                  AS maior_preco
 FROM item_venda iv
@@ -97,7 +97,7 @@ ORDER BY faturamento DESC;
 -- Q11 (P6) Quais categorias faturaram mais de R$ 40,00 no período?
 -- Recursos: GROUP BY, HAVING.
 SELECT c.nome AS categoria,
-       SUM(iv.quantidade * iv.preco_unitario) AS faturamento
+       ROUND(SUM(iv.quantidade * iv.preco_unitario), 2) AS faturamento
 FROM categoria c
 INNER JOIN produto p     ON p.id_categoria = c.id_categoria
 INNER JOIN item_venda iv ON iv.id_produto  = p.id_produto
@@ -108,7 +108,7 @@ ORDER BY faturamento DESC;
 -- Q12 (P5) Qual o ticket médio e quais vendas ficaram acima dele?
 -- Recursos: subconsulta no SELECT e no HAVING, subconsulta na cláusula FROM.
 SELECT v.id_venda, v.data_hora, v.forma_pagamento,
-       SUM(iv.quantidade * iv.preco_unitario) AS total_venda,
+       ROUND(SUM(iv.quantidade * iv.preco_unitario), 2) AS total_venda,
        (SELECT ROUND(AVG(t.total), 2)
           FROM (SELECT SUM(quantidade * preco_unitario) AS total
                   FROM item_venda GROUP BY id_venda) t) AS ticket_medio
