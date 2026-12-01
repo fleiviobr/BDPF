@@ -52,18 +52,22 @@ Notação: Peter Chen, como no brModelo. Atributo identificador em **negrito** (
 |---|---|
 | Categoria | **id_categoria**, nome |
 | Fornecedor | **id_fornecedor**, nome, telefone, cidade |
-| Produto | **id_produto**, nome, unidade_medida, preco_venda, qtd_estoque |
+| Produto | **id_produto**, nome, unidade_medida, preco_venda, qtd_estoque, estoque_minimo, ativo |
 | Venda | **id_venda**, data_hora, forma_pagamento |
 
 ### Relacionamentos
 
-| Relacionamento | Entidade A | Card. A | Entidade B | Card. B | Atributos |
-|---|---|---|---|---|---|
-| pertence | Produto | (1,1) | Categoria | (0,N) | |
-| fornece | Produto | (0,1) | Fornecedor | (0,N) | |
-| contém | Venda | (0,N) | Produto | (1,N) | quantidade, preco_unitario |
+Notação de Heuser, a do brModelo: a cardinalidade escrita junto a uma entidade diz com quantas instâncias dela cada instância do outro lado se relaciona.
 
-Leitura das cardinalidades: um produto pertence a (1,1) categoria, e uma categoria tem (0,N) produtos. Um produto tem (0,1) fornecedor, e um fornecedor fornece (0,N) produtos. Uma venda contém (1,N) produtos, e um produto está em (0,N) vendas.
+| Relacionamento | Junto a | Card. | Junto a | Card. | Atributos |
+|---|---|---|---|---|---|
+| pertence | Categoria | (1,1) | Produto | (0,N) | |
+| fornece | Fornecedor | (0,1) | Produto | (0,N) | |
+| contém | Produto | (1,N) | Venda | (0,N) | quantidade, preco_unitario |
+
+Leitura: cada produto pertence a uma única categoria (1,1), e cada categoria tem de 0 a N produtos. Cada produto tem no máximo um fornecedor (0,1), e cada fornecedor fornece de 0 a N produtos. Cada venda contém de 1 a N produtos, e cada produto aparece em 0 a N vendas.
+
+Arquivos: `diagramas/der_conceitual.brM3` (editável no brModelo 3) e `diagramas/der_conceitual.png`.
 
 ### Decisões de modelagem
 - O valor total da venda não é atributo, ele é calculado somando quantidade x preco_unitario dos itens. Guardar o total criaria redundância que pode ficar inconsistente.
