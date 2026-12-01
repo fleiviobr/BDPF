@@ -1,0 +1,32 @@
+PROJETO FINAL BD1, BANCA DE VERDURAS
+
+Versão do PostgreSQL: 18
+Ferramenta cliente: psql (também funciona no pgAdmin, abrindo cada arquivo no Query Tool)
+
+1. CRIAR E CONECTAR AO BANCO
+   psql -U postgres -c "CREATE DATABASE banca;"
+   psql -U postgres -d banca
+
+2. ORDEM DE EXECUÇÃO (dentro do psql conectado ao banco "banca")
+   \i 01_estrutura.sql
+   \i 02_alteracoes.sql
+   \i 03_dados.sql
+   \i 04_consultas.sql        -- estado de referência das consultas
+   \i 05_manipulacao.sql
+
+   Os testes de 06_testes_integridade.sql são executados separadamente,
+   um comando de cada vez, sobre a carga inicial (após 01, 02 e 03).
+   Todos devem ser rejeitados e nenhum altera o banco.
+
+3. ESTADO DE REFERÊNCIA DAS CONSULTAS
+   As consultas Q01 a Q12 (04_consultas.sql) devem ser executadas sobre a carga
+   inicial, logo após o 03 e antes do 05. O 05 altera preços, estoques e exclui
+   registros, o que muda os resultados.
+
+4. REINICIAR O PROJETO
+   \i 99_limpeza.sql          -- DESTRUTIVO, só no ambiente de testes
+   e executar de novo 01, 02 e 03.
+   Alternativa: DROP DATABASE banca; e voltar ao passo 1.
+
+   Os ids são gerados por IDENTITY e o 03 depende deles começarem em 1,
+   por isso a carga deve ser feita sempre em tabelas recém-criadas.
